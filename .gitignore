@@ -1,0 +1,9 @@
+node_modules/
+**/dist/
+web/tsconfig.tsbuildinfo
+.env
+.playwright/
+test-results/
+playwright-report/
+
+.venue-state
