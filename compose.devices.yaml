@@ -1,0 +1,86 @@
+name: gatepost-sim-devices
+x-gate: &gate
+  image: gatepost-build:local
+  restart: 'no'
+  volumes:
+    - ${GATEPOST_DIR:?set GATEPOST_DIR}:/src:ro
+    - ./data/tickets.txt:/data/tickets.txt:ro
+  networks: [devices, venue]
+  environment:
+    GATEPOST_SCANNER: sim:bridge:7600
+    GATEPOST_OUTPUTS: sim:bridge:7600
+    GATEPOST_HOLD_MS: '2000'
+services:
+  bridge:
+    build: .
+    image: gatepost-sim:local
+    group_add: ['${DOCKER_GID:-0}']
+    ports: ['127.0.0.1:${SIM_PORT:-28080}:8080']
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./data/tickets.txt:/data/tickets.txt:ro
+    environment:
+      COMPOSE_PROJECT_NAME: gatepost-sim-devices
+      GATE_SERVICES: gate1,gate2,gate3,gate4
+      VENUE_NETWORK: gatepost-sim-devices_venue
+      TICKET_FILE: /data/tickets.txt
+    networks: [devices]
+  gate-hub:
+    image: gatepost-build:local
+    volumes:
+      [
+        '${GATEPOST_DIR:?set GATEPOST_DIR}:/src:ro',
+        './data/tickets.txt:/data/tickets.txt:ro',
+        './scripts/hub-proxy.py:/sim/hub-proxy.py:ro',
+      ]
+    command:
+      [
+        'sh',
+        '-c',
+        '/src/build/debug/gate-hub /data/tickets.txt 7000 per-connection & exec python3 /sim/hub-proxy.py',
+      ]
+    networks: [venue]
+    profiles: [hub]
+  gate1:
+    <<: *gate
+    environment:
+      {
+        GATEPOST_SCANNER: 'sim:bridge:7600',
+        GATEPOST_OUTPUTS: 'sim:bridge:7600',
+        GATEPOST_GATE_ID: gate1,
+        GATEPOST_HUB: 'gate-hub:7001',
+      }
+    command: ['/src/build/debug/gated', '/data/tickets.txt']
+  gate2:
+    <<: *gate
+    environment:
+      {
+        GATEPOST_SCANNER: 'sim:bridge:7600',
+        GATEPOST_OUTPUTS: 'sim:bridge:7600',
+        GATEPOST_GATE_ID: gate2,
+        GATEPOST_HUB: 'gate-hub:7001',
+      }
+    command: ['/src/build/debug/gated', '/data/tickets.txt']
+  gate3:
+    <<: *gate
+    environment:
+      {
+        GATEPOST_SCANNER: 'sim:bridge:7600',
+        GATEPOST_OUTPUTS: 'sim:bridge:7600',
+        GATEPOST_GATE_ID: gate3,
+        GATEPOST_HUB: 'gate-hub:7001',
+      }
+    command: ['/src/build/debug/gated', '/data/tickets.txt']
+  gate4:
+    <<: *gate
+    environment:
+      {
+        GATEPOST_SCANNER: 'sim:bridge:7600',
+        GATEPOST_OUTPUTS: 'sim:bridge:7600',
+        GATEPOST_GATE_ID: gate4,
+        GATEPOST_HUB: 'gate-hub:7001',
+      }
+    command: ['/src/build/debug/gated', '/data/tickets.txt']
+networks:
+  devices: {}
+  venue: {}

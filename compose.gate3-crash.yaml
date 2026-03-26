@@ -1,0 +1,13 @@
+services:
+  gate3:
+    image: gatepost-build:local
+    volumes:
+      - ${GATE3_CRASH_DIR:-${GATEPOST_DIR:?set GATEPOST_DIR}}:/gate3-crash:ro
+      - ./scripts/gate3-crash-adapter.py:/sim/gate3-crash-adapter.py:ro
+    command:
+      [
+        'python3',
+        '/sim/gate3-crash-adapter.py',
+        '/gate3-crash/build/debug/gated',
+        '/data/tickets.txt',
+      ]
