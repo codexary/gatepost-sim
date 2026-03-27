@@ -1,0 +1,43 @@
+name: CI
+on: [pull_request]
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - run: npm install -g pnpm@10.20.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Browser test with fake gates
+        run: |
+          PORT=28080 DEVICE_PORT=7600 node bridge/dist/server.js &
+          bridge_pid=$!
+          node scripts/fake-gates.mjs &
+          gates_pid=$!
+          trap 'kill $bridge_pid $gates_pid || true' EXIT
+          pnpm exec playwright test e2e/entrance.spec.ts
+      - run: docker build -t gatepost-sim:ci .
+      - uses: anchore/sbom-action@f8bdd1d8ac5e901a77a92f111440fdb1b593736b # v0.20.6
+        with:
+          image: gatepost-sim:ci
+          artifact-name: gatepost-sim.spdx.json
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: gatepost-sim:ci
+          format: table
+          exit-code: '1'
+          severity: CRITICAL,HIGH
