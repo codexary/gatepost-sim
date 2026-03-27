@@ -1,0 +1,18 @@
+* @mateo-rossi @fatima-zahra
+/bridge/ @mateo-rossi @fatima-zahra
+/web/ @mateo-rossi @fatima-zahra
+/scripts/ @mateo-rossi @fatima-zahra
+/data/ @mateo-rossi @fatima-zahra
+/compose.*.yaml @mateo-rossi @fatima-zahra
+/compose.lab.yaml @yuki-tanaka @noah-williams
+/bridge/test/ @noah-williams
+/web/test/ @noah-williams
+/e2e/ @noah-williams
+/playwright.config.ts @noah-williams
+/scripts/e2e-gatepost.sh @noah-williams
+/scripts/real-controls.mjs @noah-williams
+/scripts/screenshots.sh @noah-williams
+/docs/screenshots/ @noah-williams
+/.github/ @ingrid-larsen
+/renovate.json @ingrid-larsen
+/CODEOWNERS @ingrid-larsen
