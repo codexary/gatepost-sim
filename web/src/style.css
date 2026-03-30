@@ -20,6 +20,9 @@
   --turnstile-open-border: #16a579;
   --arm: #607d8c;
   --lights-housing: #244254;
+  --green-light: #1eca68;
+  --red-light: #ff5547;
+  --net-light: #42b4f6;
   --bridge-off-bg: #fce6e0;
   --bridge-off-text: #8a2417;
   --bridge-on-bg: #d9f3e9;
@@ -204,26 +207,26 @@ main {
   opacity: 0.25;
 }
 .green {
-  background: #1eca68;
+  background: var(--green-light);
 }
 .red {
-  background: #ff5547;
+  background: var(--red-light);
 }
 .blue {
-  background: #42b4f6;
+  background: var(--net-light);
 }
 .bulb.lit {
   opacity: 1;
   box-shadow: 0 0 14px currentColor;
 }
 .bulb.green {
-  color: #1eca68;
+  color: var(--green-light);
 }
 .bulb.red {
-  color: #ff5547;
+  color: var(--red-light);
 }
 .bulb.blue {
-  color: #42b4f6;
+  color: var(--net-light);
 }
 .turnstile {
   height: 92px;
