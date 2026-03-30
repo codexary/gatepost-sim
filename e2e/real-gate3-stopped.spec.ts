@@ -1,6 +1,7 @@
 type Gate = { id: string; scanner: boolean; outputs: boolean; netLed: string };
 type Event = { seq: number; gate: string; line: string };
 type Snapshot = { gates: Gate[]; events: Event[] };
+import { screenshotPair } from './screenshot-pair';
 import { test, expect } from '@playwright/test';
 test('Gate 3 crash scenario', async ({ page }) => {
   const snapshots: Snapshot[] = [];
@@ -67,7 +68,7 @@ test('Gate 3 crash scenario', async ({ page }) => {
         ?.events.some((e: Event) => e.gate === 'gate4' && e.line === 'SCAN GP-000000000005'),
     )
     .toBe(true);
-  await page.screenshot({ path: 'docs/screenshots/gate3-stopped.png' });
+  await screenshotPair(page, 'gate3-stopped');
   console.log(
     'gate3-stopped: four accepted; repeat rejected; Gate 3 down after UNKNOWN; Gate 4 still scanned',
   );

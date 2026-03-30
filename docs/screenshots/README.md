@@ -2,8 +2,18 @@ English | [简体中文](README.zh-CN.md)
 
 # Demonstration screenshots
 
-All screenshots use a 1440 × 900 light-theme Playwright viewport.
+Every state has `<name>.png` (light) and `<name>.dark.png` (dark), captured in headless Chromium at a 1440 × 900 viewport and device scale 2.
 
-| File                | State and code ref                                                            | Command                                                    |
-| ------------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| `gate3-stopped.png` | Gate 3 crash scenario, `2b4843b` plus Gate 3 crash revision `a058409` adapter | `pnpm exec playwright test e2e/real-gate3-stopped.spec.ts` |
+Run from the repository root:
+
+```sh
+GATEPOST_DIR=../gatepost \
+GATE3_WORKING_REF=2b4843b GATE3_CRASH_REF=a058409 \
+scripts/screenshots.sh
+```
+
+| Pair name       | State                                                                                       | Gatepost refs                          |
+| --------------- | ------------------------------------------------------------------------------------------- | -------------------------------------- |
+| `gate3-stopped` | Four accepted scans, a rejection, then Gate 3 stops on `UNKNOWN` while Gate 4 keeps working | `2b4843b` and crash revision `a058409` |
+
+Set the two ref variables to other commits when retaking the pairs. The filenames describe the documented states and remain stable.

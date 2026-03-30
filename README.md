@@ -26,4 +26,16 @@ The browser WebSocket is `/ws`. The bridge sends `{ "type": "snapshot", "gates":
 
 Use Node 26.12.1 and pnpm 10.20.0. Run `pnpm install --frozen-lockfile`, then `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build`. `pnpm test:e2e` runs browser checks against a running bridge and fake gates. CI also builds the image, produces an SBOM, and scans it.
 
+## Screenshots
+
+Install headless Chromium with `pnpm exec playwright install chromium`, then capture the Gate 3 crash scenario as light and dark pairs:
+
+```sh
+GATEPOST_DIR=../gatepost \
+GATE3_WORKING_REF=2b4843b GATE3_CRASH_REF=a058409 \
+scripts/screenshots.sh
+```
+
+These refs are examples from the current history. Set each variable to the desired Gatepost ref when retaking the final shots. The script builds detached temporary worktrees, checks the historical behavior, writes 1440 × 900 screenshots at 2× device scale under `docs/screenshots/`, and runs Compose `down -v` for every entrance. See [screenshot notes](docs/screenshots/README.md).
+
 The bridge has the Docker Engine socket mounted. Anyone who can use that socket can manage every container on the host. This local development service publishes its page only on 127.0.0.1 and checks the configured Compose project and service allow-list before power or network actions. The network control disconnects and reconnects only the venue network, saving its address, MAC and aliases; the private device network stays connected. The simulator models hardware commands, not radio, power-supply behavior, or scanner optics.

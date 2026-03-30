@@ -26,4 +26,16 @@ WebSocket 路径是 `/ws`。bridge 发送 `snapshot`（含 `gates`、`events`、
 
 使用 Node 26.12.1 与 pnpm 10.20.0。运行 `pnpm install --frozen-lockfile`，再运行 `pnpm lint`、`pnpm typecheck`、`pnpm test`、`pnpm build`。`pnpm test:e2e` 在 bridge 与假闸机运行时检查页面。CI 还构建镜像、生成 SBOM 并扫描漏洞。
 
+## 截图
+
+先运行 `pnpm exec playwright install chromium` 安装无界面 Chromium，再为Gate 3 停止场景生成浅色和深色截图：
+
+```sh
+GATEPOST_DIR=../gatepost \
+GATE3_WORKING_REF=2b4843b GATE3_CRASH_REF=a058409 \
+scripts/screenshots.sh
+```
+
+以上是当前历史中的示例引用。以后重拍最终截图时，可分别设置各变量。脚本在临时独立 worktree 中构建、验证历史行为，将 1440 × 900、设备缩放比例 2 的截图写入 `docs/screenshots/`，并对每次入口运行执行 Compose `down -v`。详见[截图说明](docs/screenshots/README.zh-CN.md)。
+
 bridge 挂载了 Docker Engine socket。能够使用该 socket 的进程可以管理主机上的所有容器。因此本工具仅用于本地开发，页面只发布到 127.0.0.1；电源和网络操作会检查 Compose 项目与服务白名单。网络操作只断开并重新连接场馆网络，同时保存地址、MAC 与别名；私有设备网络保持连接。模拟器不模拟无线电、电源供电细节或扫码器光学特性。
