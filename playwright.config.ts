@@ -4,6 +4,7 @@ export default defineConfig({
   use: {
     baseURL: 'http://127.0.0.1:28080',
     viewport: { width: 1440, height: 900 },
+    deviceScaleFactor: 2,
     colorScheme: 'light',
   },
   retries: 0,

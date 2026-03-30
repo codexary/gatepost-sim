@@ -52,7 +52,8 @@ export function Lane({ gate, send }: { gate: Gate; send: (message: object) => vo
           onClick={() => send({ type: 'pass', gate: gate.id })}
           aria-label={`${open ? 'Walk through' : 'Locked'} ${gate.id} turnstile`}
         >
-          <span className="arm" /> {open ? 'Walk through' : 'Locked'}
+          <span className="arm" aria-hidden="true" />
+          <span className="turnstile-label">{open ? 'Walk through' : 'Locked'}</span>
         </button>
       </div>
       <form

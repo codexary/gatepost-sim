@@ -1,7 +1,60 @@
 :root {
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  color: #173041;
-  background: #f5f8f9;
+  color-scheme: light dark;
+  --page: #f5f8f9;
+  --text: #173041;
+  --muted: #506875;
+  --subtle: #376779;
+  --surface: #fff;
+  --border: #b8cdd5;
+  --soft-border: #d8e4e8;
+  --hover: #e8f5f5;
+  --accent: #08777d;
+  --focus: #0866a2;
+  --status-bg: #eaf3f5;
+  --scene-top: #eaf3f5;
+  --scene-bottom: #f5f8f8;
+  --turnstile: #e9f0f3;
+  --turnstile-open: #e2f8ee;
+  --turnstile-border: #8aa9b8;
+  --turnstile-open-border: #16a579;
+  --arm: #607d8c;
+  --lights-housing: #244254;
+  --bridge-off-bg: #fce6e0;
+  --bridge-off-text: #8a2417;
+  --bridge-on-bg: #d9f3e9;
+  --bridge-on-text: #086447;
+  --error: #a12820;
+  color: var(--text);
+  background: var(--page);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #101b23;
+    --text: #e9f2f6;
+    --muted: #b7cad3;
+    --subtle: #bed8e4;
+    --surface: #1d2d38;
+    --border: #7895a3;
+    --soft-border: #48616e;
+    --hover: #2b4854;
+    --accent: #80dce0;
+    --focus: #72c8ff;
+    --status-bg: #2d4652;
+    --scene-top: #263d49;
+    --scene-bottom: #1b303a;
+    --turnstile: #314a58;
+    --turnstile-open: #194e40;
+    --turnstile-border: #9cbbc9;
+    --turnstile-open-border: #6ee6b0;
+    --arm: #c7dce5;
+    --lights-housing: #12212b;
+    --bridge-off-bg: #5a2929;
+    --bridge-off-text: #ffd2cb;
+    --bridge-on-bg: #164b3d;
+    --bridge-on-text: #c1f9de;
+    --error: #ffaaa1;
+  }
 }
 * {
   box-sizing: border-box;
@@ -16,22 +69,22 @@ select {
 }
 button {
   cursor: pointer;
-  border: 1px solid #acc5ce;
-  background: #fff;
-  color: #153b4c;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
   border-radius: 7px;
   padding: 9px 12px;
   font-weight: 600;
 }
 button:hover:not(:disabled) {
-  background: #e8f5f5;
+  background: var(--hover);
 }
 button:disabled {
   opacity: 0.52;
   cursor: not-allowed;
 }
 :focus-visible {
-  outline: 3px solid #0866a2;
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 main {
@@ -49,26 +102,26 @@ main {
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.16em;
-  color: #08777d;
+  color: var(--accent);
 }
 .top h1 {
   font-size: 38px;
   margin: 4px 0;
 }
 .intro {
-  color: #506875;
+  color: var(--muted);
   margin: 0;
 }
 .bridge-state {
-  background: #fce6e0;
-  color: #8a2417;
+  background: var(--bridge-off-bg);
+  color: var(--bridge-off-text);
   border-radius: 100px;
   padding: 10px 16px;
   font-weight: 700;
 }
 .bridge-state.online {
-  background: #d9f3e9;
-  color: #086447;
+  background: var(--bridge-on-bg);
+  color: var(--bridge-on-text);
 }
 .layout {
   display: grid;
@@ -84,7 +137,7 @@ main {
   font-size: 20px;
 }
 .section-head span {
-  color: #516c78;
+  color: var(--muted);
 }
 .lanes {
   display: grid;
@@ -93,10 +146,10 @@ main {
 }
 .lane,
 .panel {
-  background: #fff;
-  border: 1px solid #d8e4e8;
+  background: var(--surface);
+  border: 1px solid var(--soft-border);
   border-radius: 14px;
-  box-shadow: 0 2px 10px #193b4a0a;
+  box-shadow: 0 2px 10px var(--soft-border);
 }
 .lane {
   padding: 17px;
@@ -113,8 +166,8 @@ main {
 }
 .status {
   font-size: 12px;
-  color: #376779;
-  background: #eaf3f5;
+  color: var(--subtle);
+  background: var(--status-bg);
   padding: 5px 9px;
   border-radius: 50px;
 }
@@ -122,14 +175,14 @@ main {
   display: flex;
   gap: 15px;
   font-size: 12px;
-  color: #526a75;
+  color: var(--muted);
   margin: 13px 0;
 }
 .scene {
   height: 139px;
-  border: 1px solid #dfebed;
+  border: 1px solid var(--soft-border);
   border-radius: 10px;
-  background: linear-gradient(#eaf3f5, #f5f8f8);
+  background: linear-gradient(var(--scene-top), var(--scene-bottom));
   display: flex;
   align-items: center;
   justify-content: space-around;
@@ -139,7 +192,7 @@ main {
   display: flex;
   flex-direction: column;
   gap: 9px;
-  background: #244254;
+  background: var(--lights-housing);
   padding: 10px;
   border-radius: 13px;
 }
@@ -163,23 +216,51 @@ main {
   opacity: 1;
   box-shadow: 0 0 14px currentColor;
 }
+.bulb.green {
+  color: #1eca68;
+}
+.bulb.red {
+  color: #ff5547;
+}
+.bulb.blue {
+  color: #42b4f6;
+}
 .turnstile {
   height: 92px;
   width: 150px;
-  border: 2px solid #8aa9b8;
-  background: #e9f0f3;
+  border: 2px solid var(--turnstile-border);
+  background: var(--turnstile);
   position: relative;
   overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+.turnstile-label {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  padding: 7px 2px;
+  background: var(--turnstile);
+}
+.turnstile.open .turnstile-label {
+  background: var(--turnstile-open);
+}
+.turnstile:disabled {
+  opacity: 1;
+  cursor: default;
 }
 .turnstile.open {
-  border-color: #16a579;
-  background: #e2f8ee;
+  border-color: var(--turnstile-open-border);
+  background: var(--turnstile-open);
 }
 .arm {
   display: block;
   height: 5px;
   width: 85px;
-  background: #607d8c;
+  background: var(--arm);
   position: absolute;
   top: 25px;
   left: 30px;
@@ -206,11 +287,11 @@ main {
 .lane input,
 .scenarios input,
 select {
-  border: 1px solid #b8cdd5;
+  border: 1px solid var(--border);
   border-radius: 7px;
   padding: 9px;
-  background: #fff;
-  color: #173041;
+  background: var(--surface);
+  color: var(--text);
 }
 .controls {
   display: flex;
@@ -234,7 +315,7 @@ select {
 }
 .tickets p {
   font-size: 13px;
-  color: #596e78;
+  color: var(--muted);
 }
 .ticket-list {
   display: grid;
@@ -268,7 +349,7 @@ select {
   overflow: auto;
 }
 .events li {
-  border-bottom: 1px solid #e7eff1;
+  border-bottom: 1px solid var(--soft-border);
   padding: 7px 0;
   display: flex;
   flex-wrap: wrap;
@@ -276,11 +357,11 @@ select {
   font-size: 11px;
 }
 .events time {
-  color: #5d7580;
+  color: var(--muted);
 }
 .events code {
   width: 100%;
-  color: #233e4b;
+  color: var(--text);
 }
 .scenario-row {
   display: flex;
@@ -303,7 +384,7 @@ select {
   font-size: 12px;
 }
 .error {
-  color: #a12820;
+  color: var(--error);
 }
 @media (max-width: 1100px) {
   .layout {
