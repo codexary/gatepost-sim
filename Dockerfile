@@ -17,7 +17,8 @@ COPY --from=build /app/web/dist /app/web/dist
 COPY --from=build /app/node_modules /app/node_modules
 COPY --from=build /app/bridge/node_modules /app/bridge/node_modules
 COPY --from=build /app/bridge/package.json /app/bridge/package.json
-USER node
+COPY scripts/bridge-entrypoint.sh /usr/local/bin/bridge-entrypoint
 EXPOSE 8080 7600
 HEALTHCHECK --interval=15s --timeout=3s CMD node -e "fetch('http://127.0.0.1:8080/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+ENTRYPOINT ["/usr/local/bin/bridge-entrypoint"]
 CMD ["node","bridge/dist/server.js"]

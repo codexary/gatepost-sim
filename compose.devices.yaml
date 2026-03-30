@@ -14,7 +14,6 @@ services:
   bridge:
     build: .
     image: gatepost-sim:local
-    group_add: ['${DOCKER_GID:-0}']
     ports: ['127.0.0.1:${SIM_PORT:-28080}:8080']
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
