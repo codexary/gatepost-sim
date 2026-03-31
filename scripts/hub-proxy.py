@@ -14,6 +14,7 @@ class Forward(socketserver.BaseRequestHandler):
                     if not part:
                         return
                     data += part
+                print(f'hub proxy request: {data.decode(errors="replace").strip()}', flush=True)
                 hub.sendall(data)
                 response = b''
                 while not response.endswith(b'\n') and len(response) <= 256:
