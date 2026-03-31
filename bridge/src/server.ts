@@ -5,7 +5,7 @@ import path from 'node:path';
 import { WebSocketServer, WebSocket } from 'ws';
 import { hello, Lines } from './protocol.js';
 import { Model } from './state.js';
-import { action } from './docker.js';
+import { action, socketHealth } from './docker.js';
 const port = Number(process.env.PORT || 8080),
   devicePort = Number(process.env.DEVICE_PORT || 7600);
 const webRoot = process.env.WEB_ROOT || path.resolve('web/dist');
@@ -18,13 +18,17 @@ const tickets = (
   .filter(Boolean);
 const gateIds = (process.env.GATE_SERVICES || 'gate1,gate2,gate3,gate4').split(',');
 const clients = new Set<WebSocket>();
-const model = new Model(
-  () => {
-    const data = JSON.stringify({ type: 'snapshot', ...model.snapshot(), tickets });
-    for (const ws of clients) if (ws.readyState === WebSocket.OPEN) ws.send(data);
-  },
-  Number(process.env.AUTO_PASS_MS || 0),
-);
+let docker = { ok: false, message: 'Checking Docker socket' };
+void socketHealth().then((result) => {
+  docker = result;
+  if (!result.ok) console.error(`Docker socket unavailable: ${result.message}`);
+  publish();
+});
+function publish() {
+  const data = JSON.stringify({ type: 'snapshot', ...model.snapshot(), tickets, docker });
+  for (const ws of clients) if (ws.readyState === WebSocket.OPEN) ws.send(data);
+}
+const model = new Model(publish, Number(process.env.AUTO_PASS_MS || 0));
 for (const id of gateIds) model.gate(id);
 net
   .createServer((socket) => {
@@ -65,7 +69,9 @@ const types: Record<string, string> = {
 };
 const server = http.createServer((req, res) => {
   if (req.url === '/health') {
-    res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({ ok: true }));
+    res
+      .writeHead(docker.ok ? 200 : 503, { 'Content-Type': 'application/json' })
+      .end(JSON.stringify({ ok: docker.ok, docker }));
     return;
   }
   const name = req.url === '/' ? '/index.html' : decodeURIComponent((req.url || '').split('?')[0]);
@@ -87,7 +93,7 @@ const server = http.createServer((req, res) => {
 const wss = new WebSocketServer({ server, path: '/ws' });
 wss.on('connection', (ws) => {
   clients.add(ws);
-  ws.send(JSON.stringify({ type: 'snapshot', ...model.snapshot(), tickets }));
+  ws.send(JSON.stringify({ type: 'snapshot', ...model.snapshot(), tickets, docker }));
   ws.on('close', () => clients.delete(ws));
   ws.on('message', async (raw) => {
     try {
@@ -122,10 +128,13 @@ wss.on('connection', (ws) => {
         typeof msg.on === 'boolean'
       ) {
         await action(msg.gate, msg.type, msg.on);
+        model.log(msg.gate, 'action', `${msg.type} ${msg.on ? 'on' : 'off'}`);
         if (msg.type === 'power') model.setPower(msg.gate, msg.on);
         else model.setNetwork(msg.gate, msg.on);
       } else throw new Error('Invalid message');
     } catch (error) {
+      console.error('Bridge action failed:', error);
+      model.log('?', 'error', String(error));
       ws.send(JSON.stringify({ type: 'error', message: String(error) }));
     }
   });

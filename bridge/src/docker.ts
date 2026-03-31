@@ -44,9 +44,22 @@ export function request(
 }
 async function checked(method: string, path: string, body?: unknown) {
   const result = await request(method, path, body);
-  if (result.status >= 300)
-    throw new Error(`Docker ${method} ${path}: ${result.status} ${JSON.stringify(result.data)}`);
+  if (result.status >= 300) {
+    const message =
+      result.data && typeof result.data === 'object' && 'message' in result.data
+        ? String(result.data.message)
+        : JSON.stringify(result.data);
+    throw new Error(`Docker API ${result.status}: ${message}`);
+  }
   return result.data;
+}
+export async function socketHealth(): Promise<{ ok: boolean; message: string }> {
+  try {
+    await checked('GET', '/_ping');
+    return { ok: true, message: 'Docker socket accessible' };
+  } catch (error) {
+    return { ok: false, message: String(error) };
+  }
 }
 type Container = {
   Id: string;

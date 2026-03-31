@@ -64,3 +64,26 @@ it('checks inspected labels before a Docker action on a Unix socket', async () =
   await action('gate1', 'power', false);
   expect(calls.some((call) => call === 'POST /containers/container-1/kill')).toBe(true);
 });
+
+it('reports Docker API status and message from an inaccessible socket', async () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'gatepost-docker-test-'));
+  directories.push(directory);
+  const socket = path.join(directory, 'docker.sock');
+  process.env.DOCKER_SOCKET = socket;
+  const server = http.createServer((_req, res) => {
+    res
+      .writeHead(403, { 'Content-Type': 'application/json' })
+      .end(JSON.stringify({ message: 'permission denied' }));
+  });
+  servers.push(server);
+  await new Promise<void>((done) => server.listen(socket, done));
+  vi.resetModules();
+  const { action, socketHealth } = await import('../src/docker.js');
+  await expect(action('gate1', 'power', false)).rejects.toThrow(
+    'Docker API 403: permission denied',
+  );
+  await expect(socketHealth()).resolves.toEqual({
+    ok: false,
+    message: 'Error: Docker API 403: permission denied',
+  });
+});
