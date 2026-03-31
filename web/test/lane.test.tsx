@@ -19,6 +19,7 @@ it('scans with Enter and shows device state', () => {
     />,
   );
   expect(screen.getByLabelText('Green light on')).toBeTruthy();
+  expect(screen.getByText('Network cable plugged')).toBeTruthy();
   fireEvent.change(screen.getByLabelText('Barcode'), { target: { value: 'GP-000000000000' } });
   fireEvent.submit(screen.getByLabelText('Barcode').closest('form')!);
   expect(send).toHaveBeenCalledWith({ type: 'scan', gate: 'gate1', barcode: 'GP-000000000000' });

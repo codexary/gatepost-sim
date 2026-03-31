@@ -7,6 +7,10 @@ for (const scheme of ['light', 'dark'] as const)
     await expect(page.getByRole('heading', { name: 'Entrance control' })).toBeVisible();
     const lane = page.getByRole('region', { name: 'gate1 lane' });
     await expect(lane.getByText('Scanner: connected')).toBeVisible();
+    await expect(lane.getByText('Network cable plugged')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Two gates at once' })).toBeDisabled();
+    await page.getByLabel('Barcode', { exact: true }).last().fill('GP-000000000001');
+    await expect(page.getByRole('button', { name: 'Two gates at once' })).toBeEnabled();
     await lane.getByLabel('Barcode').fill('GP-000000000000');
     await lane.getByRole('button', { name: 'Scan' }).click();
     await expect(lane.getByLabel('Green light on')).toBeVisible();

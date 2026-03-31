@@ -12,7 +12,12 @@ type Gate = {
   relayUntil: number;
 };
 type Entry = { at: string; gate: string; direction: string; line: string };
-type Snapshot = { gates: Gate[]; events: Entry[]; tickets: string[] };
+type Snapshot = {
+  gates: Gate[];
+  events: Entry[];
+  tickets: string[];
+  docker: { ok: boolean; message: string };
+};
 export function Lane({ gate, send }: { gate: Gate; send: (message: object) => void }) {
   const [barcode, setBarcode] = useState('');
   const open = gate.relayUntil > Date.now();
@@ -23,6 +28,7 @@ export function Lane({ gate, send }: { gate: Gate; send: (message: object) => vo
         <span className="status">
           {gate.powered ? (gate.scanner || gate.outputs ? 'Powered' : 'Stopped') : 'Power off'}
         </span>
+        <span className="status">Network cable {gate.network ? 'plugged' : 'unplugged'}</span>
       </header>
       <div className="device-status">
         <span>Scanner: {gate.scanner ? 'connected' : 'down'}</span>
@@ -86,7 +92,12 @@ export function Lane({ gate, send }: { gate: Gate; send: (message: object) => vo
   );
 }
 export function App() {
-  const [state, setState] = useState<Snapshot>({ gates: [], events: [], tickets: [] });
+  const [state, setState] = useState<Snapshot>({
+    gates: [],
+    events: [],
+    tickets: [],
+    docker: { ok: false, message: 'Checking Docker socket' },
+  });
   const [connected, setConnected] = useState(false);
   const [filter, setFilter] = useState('all');
   const [barcode, setBarcode] = useState('');
@@ -136,6 +147,7 @@ export function App() {
         <span className={`bridge-state ${connected ? 'online' : ''}`}>
           Bridge {connected ? 'connected' : 'disconnected'}
         </span>
+        <span role="status">Docker socket: {state.docker.message}</span>
       </div>
       <div className="layout">
         <div>
@@ -162,6 +174,7 @@ export function App() {
                 placeholder="GP-000000000001"
               />
               <button
+                disabled={!barcode.trim()}
                 onClick={() =>
                   send({
                     type: 'simultaneous',
@@ -173,13 +186,17 @@ export function App() {
                 Two gates at once
               </button>
               <button
+                disabled={!barcode.trim()}
                 onClick={() =>
                   send({ type: 'simultaneous', gates: state.gates.map((g) => g.id), barcode })
                 }
               >
                 All gates at once
               </button>
-              <button onClick={() => send({ type: 'scan', gate: state.gates[0]?.id, barcode })}>
+              <button
+                disabled={!barcode.trim()}
+                onClick={() => send({ type: 'scan', gate: state.gates[0]?.id, barcode })}
+              >
                 Scan again
               </button>
             </div>
@@ -203,6 +220,7 @@ export function App() {
                 onChange={(e) => setRate(Number(e.target.value))}
               />
               <button
+                disabled={!barcode.trim()}
                 onClick={() => send({ type: 'burst', count, intervalMs: Math.round(1000 / rate) })}
               >
                 Start burst
@@ -223,7 +241,10 @@ export function App() {
               {[...state.tickets.slice(0, 10), 'GP-INVALID-0000', 'NOT-A-TICKET'].map((ticket) => (
                 <button
                   key={ticket}
-                  onClick={() => send({ type: 'scan', gate: 'gate1', barcode: ticket })}
+                  onClick={() => {
+                    setBarcode(ticket);
+                    send({ type: 'scan', gate: 'gate1', barcode: ticket });
+                  }}
                 >
                   {ticket}
                 </button>
