@@ -2,7 +2,7 @@ English | [简体中文](README.zh-CN.md)
 
 # Demonstration screenshots
 
-Every state has `<name>.png` (light) and `<name>.dark.png` (dark), captured in headless Chromium at a 1440 × 900 viewport and device scale 2.
+Every scenario has `<name>.png` (light) and `<name>.dark.png` (dark), captured in headless Chromium at a 1440 × 900 viewport and device scale 2.
 
 Run from the repository root:
 
@@ -12,8 +12,8 @@ GATE3_WORKING_REF=2b4843b GATE3_CRASH_REF=a058409 \
 scripts/screenshots.sh
 ```
 
-| Pair name       | State                                                                                       | Gatepost refs                          |
+| Pair name       | Scenario                                                                                    | Gatepost refs                          |
 | --------------- | ------------------------------------------------------------------------------------------- | -------------------------------------- |
 | `gate3-stopped` | Four accepted scans, a rejection, then Gate 3 stops on `UNKNOWN` while Gate 4 keeps working | `2b4843b` and crash revision `a058409` |
 
-Set the two ref variables to other commits when retaking the pairs. The filenames describe the documented states and remain stable.
+Set the two ref variables to other commits when retaking the pairs. The filenames describe the documented scenarios and remain stable.

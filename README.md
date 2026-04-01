@@ -28,7 +28,7 @@ Use Node 26.12.1 and pnpm 10.20.0. Run `pnpm install --frozen-lockfile`, then `p
 
 ## Screenshots
 
-Install headless Chromium with `pnpm exec playwright install chromium`, then capture the Gate 3 crash scenario as light and dark pairs:
+Install headless Chromium with `pnpm exec playwright install chromium`, then capture light and dark pairs for Gate 3 stopping after an unknown barcode:
 
 ```sh
 GATEPOST_DIR=../gatepost \

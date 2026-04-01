@@ -3,7 +3,7 @@ type Event = { seq: number; gate: string; line: string };
 type Snapshot = { gates: Gate[]; events: Event[] };
 import { screenshotPair } from './screenshot-pair';
 import { test, expect } from '@playwright/test';
-test('Gate 3 crash scenario', async ({ page }) => {
+test('Gate 3 stops after an unknown barcode', async ({ page }) => {
   const snapshots: Snapshot[] = [];
   page.on('websocket', (socket) =>
     socket.on('framereceived', (frame) => {

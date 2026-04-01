@@ -28,7 +28,7 @@ WebSocket 路径是 `/ws`。bridge 发送 `snapshot`（含 `gates`、`events`、
 
 ## 截图
 
-先运行 `pnpm exec playwright install chromium` 安装无界面 Chromium，再为Gate 3 停止场景生成浅色和深色截图：
+先运行 `pnpm exec playwright install chromium` 安装无界面 Chromium，再为三个场景生成浅色和深色截图：Gate 3 遇到未知条码停止、修复前两台闸机同时放行同一票据，以及修复后仅一台闸机放行。
 
 ```sh
 GATEPOST_DIR=../gatepost \

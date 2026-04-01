@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 : "${GATEPOST_DIR:?Set GATEPOST_DIR to the Gatepost checkout}"
-: "${GATE3_WORKING_REF:?Set GATE3_WORKING_REF to the Gate 3 fix milestone}"
+: "${GATE3_WORKING_REF:?Set GATE3_WORKING_REF to the Gate 3 fix revision}"
 : "${GATE3_CRASH_REF:?Set GATE3_CRASH_REF to the revision used by the Gate 3 crash scenario}"
 [[ ! -e .venue-state ]] || { echo 'An entrance is already running; stop it first' >&2; exit 1; }
 gatepost_dir=$(cd "$GATEPOST_DIR" && pwd)
