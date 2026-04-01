@@ -144,10 +144,14 @@ export function App() {
             A live view of the scanner, turnstile, lights and network at each gate.
           </p>
         </div>
-        <span className={`bridge-state ${connected ? 'online' : ''}`}>
-          Bridge {connected ? 'connected' : 'disconnected'}
-        </span>
-        <span role="status">Docker socket: {state.docker.message}</span>
+        <div className="header-status">
+          <span className={`bridge-state ${connected ? 'online' : ''}`}>
+            Bridge {connected ? 'connected' : 'disconnected'}
+          </span>
+          <span role="status" title={state.docker.message}>
+            Docker: {state.docker.ok ? 'available' : connected ? 'unavailable' : 'checking'}
+          </span>
+        </div>
       </div>
       <div className="layout">
         <div>

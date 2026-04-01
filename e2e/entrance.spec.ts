@@ -5,6 +5,7 @@ for (const scheme of ['light', 'dark'] as const)
     await page.emulateMedia({ colorScheme: scheme });
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'Entrance control' })).toBeVisible();
+    await expect(page.getByRole('status')).toHaveText(/^Docker: (available|unavailable)$/);
     const lane = page.getByRole('region', { name: 'gate1 lane' });
     await expect(lane.getByText('Scanner: connected')).toBeVisible();
     await expect(lane.getByText('Network cable plugged')).toBeVisible();

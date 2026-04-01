@@ -101,6 +101,16 @@ main {
   justify-content: space-between;
   margin-bottom: 34px;
 }
+.header-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-left: 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
 .eyebrow {
   font-size: 12px;
   font-weight: 800;
