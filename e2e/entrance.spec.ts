@@ -14,6 +14,9 @@ for (const scheme of ['light', 'dark'] as const)
     await lane.getByLabel('Barcode').fill('GP-000000000000');
     await lane.getByRole('button', { name: 'Scan' }).click();
     await expect(lane.getByLabel('Green light on')).toBeVisible();
+    await lane.getByRole('button', { name: 'Cut power' }).click();
+    await expect(page.getByRole('alert')).toContainText(/Error:/);
+    await expect(lane.getByRole('button', { name: 'Cut power' })).toBeVisible();
     const results = await new AxeBuilder({ page }).analyze();
     expect(results.violations).toEqual([]);
   });
