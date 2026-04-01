@@ -21,3 +21,14 @@ it('separates streams, resets outputs on disconnect and does not resend scans af
   next.destroy();
   first.destroy();
 });
+it('labels admissions by the network LED reported with the decision', () => {
+  const model = new Model(() => {});
+  model.receive('gate2', 'LED NET OFF');
+  model.receive('gate2', 'LIGHT GREEN');
+  model.receive('gate1', 'LED NET ON');
+  model.receive('gate1', 'LIGHT GREEN');
+  expect(model.events.filter((event) => event.direction === 'decision')).toMatchObject([
+    { gate: 'gate2', line: 'LOCAL ACCEPT' },
+    { gate: 'gate1', line: 'HUB ACCEPT' },
+  ]);
+});

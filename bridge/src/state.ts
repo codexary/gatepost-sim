@@ -72,8 +72,15 @@ export class Model {
       this.log(id, 'ignored', line);
       return;
     }
-    if (parsed.kind === 'light') g.light = parsed.value;
-    else if (parsed.kind === 'net') g.netLed = parsed.value;
+    if (parsed.kind === 'light') {
+      g.light = parsed.value;
+      if (parsed.value !== 'OFF')
+        this.log(
+          id,
+          'decision',
+          `${g.netLed === 'ON' ? 'HUB' : 'LOCAL'} ${parsed.value === 'GREEN' ? 'ACCEPT' : 'REJECT'}`,
+        );
+    } else if (parsed.kind === 'net') g.netLed = parsed.value;
     else {
       g.relayUntil = Date.now() + parsed.ms;
       setTimeout(() => {

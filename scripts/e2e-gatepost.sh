@@ -13,5 +13,6 @@ case ${1:-} in
     [[ -z $remaining ]] || { echo "Compose containers remain: $remaining" >&2; exit 1; }
     ;;
   gate3-stopped) pnpm exec playwright test e2e/real-gate3-stopped.spec.ts ;;
-  *) echo 'Usage: e2e-gatepost.sh controls|gate3-stopped' >&2; exit 2 ;;
+  offline-double-admission) pnpm exec playwright test e2e/real-offline-double-admission.spec.ts ;;
+  *) echo 'Usage: e2e-gatepost.sh controls|gate3-stopped|offline-double-admission' >&2; exit 2 ;;
 esac
