@@ -28,14 +28,15 @@ WebSocket 路径是 `/ws`。bridge 发送 `snapshot`（含 `gates`、`events`、
 
 ## 截图
 
-先运行 `pnpm exec playwright install chromium` 安装无界面 Chromium，再为三个场景生成浅色和深色截图：Gate 3 遇到未知条码停止、修复前两台闸机同时放行同一票据，以及修复后仅一台闸机放行。
+先运行 `pnpm exec playwright install chromium` 安装无界面 Chromium，再为两个场景生成浅色和深色截图：Gate 3 遇到未知条码停止、以及两台闸机的离线放行。在离线场景中，Gate 2 的网线已拔出、网络灯熄灭，它独立放行一张票据；仍然在线的 Gate 1 随后通过 hub 放行同一票据，因为 hub 没有收到 Gate 2 的记录。事件日志依据闸机报告的网络灯状态标出决策来源。
 
 ```sh
 GATEPOST_DIR=../gatepost \
 GATE3_WORKING_REF="$gate3_fix" GATE3_CRASH_REF="$gate3_crash" \
+OFFLINE_ADMISSION_REF=69c5ea6 \
 scripts/screenshots.sh
 ```
 
-先用 `git -C ../gatepost log --oneline --all` 选择四个引用并设置 shell 变量：`gate3_fix` 是 Gate 3 崩溃修复后的版本，`gate3_crash` 是仍会发生该崩溃的版本。脚本的每个检出都使用这些变量。脚本在临时独立 worktree 中构建、验证历史行为，将 1440 × 900、设备缩放比例 2 的截图写入 `docs/screenshots/`，并对每次入口运行执行 Compose `down -v`。详见[截图说明](docs/screenshots/README.zh-CN.md)。
+先用 `git -C ../gatepost log --oneline --all` 选择引用并设置 shell 变量：`gate3_fix` 是 Gate 3 崩溃修复后的版本，`gate3_crash` 是仍会发生该崩溃的版本。`OFFLINE_ADMISSION_REF` 须包含 hub 客户端与网络灯，`69c5ea6` 符合要求。脚本在临时独立 worktree 中构建、验证历史行为，将 1440 × 900、设备缩放比例 2 的截图写入 `docs/screenshots/`，并对每次入口运行执行 Compose `down -v`。详见[截图说明](docs/screenshots/README.zh-CN.md)。
 
 bridge 挂载了 Docker Engine socket。能够使用该 socket 的进程可以管理主机上的所有容器。因此本工具仅用于本地开发，页面只发布到 127.0.0.1；电源和网络操作会检查 Compose 项目与服务白名单。网络操作只断开并重新连接场馆网络，同时保存地址、MAC 与别名；私有设备网络保持连接。模拟器不模拟无线电、电源供电细节或扫码器光学特性。
