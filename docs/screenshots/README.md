@@ -19,3 +19,12 @@ scripts/screenshots.sh
 | `offline-double-admission` | Gate 2 admits locally with its cable unplugged and network LED off; online Gate 1 then admits the same ticket through the hub | `69c5ea6`                              |
 
 Set the three ref variables to other commits when retaking the pairs. `OFFLINE_ADMISSION_REF` needs a hub client and network LED. The event log labels decisions using the LED reported by each gate. The filenames describe the documented scenarios and remain stable.
+
+## Double-admission captures
+
+These captures use the light theme.
+
+| File                              | State and code ref                              | Command                                                                                     |
+| --------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `double-admission-before-fix.png` | Double admission, `ed6ea9c` before the race fix | `ADMISSION_SCENARIO=before-fix pnpm exec playwright test e2e/real-double-admission.spec.ts` |
+| `double-admission-fixed.png`      | Double admission, `69b11cd`                     | `ADMISSION_SCENARIO=fixed pnpm exec playwright test e2e/real-double-admission.spec.ts`      |
