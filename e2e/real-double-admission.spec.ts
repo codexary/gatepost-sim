@@ -1,6 +1,7 @@
 type Gate = { id: string; scanner: boolean; outputs: boolean; netLed: string };
 type Event = { seq: number; gate: string; line: string };
 type Snapshot = { gates: Gate[]; events: Event[] };
+import { screenshotPair } from './screenshot-pair';
 import { test, expect } from '@playwright/test';
 const mode = process.env.ADMISSION_SCENARIO || 'before-fix';
 test(`hub ${mode} simultaneous admission`, async ({ page }) => {
@@ -54,13 +55,12 @@ test(`hub ${mode} simultaneous admission`, async ({ page }) => {
     console.log(`try ${tries}: ${ticket} greens=${greens}`);
     if (mode === 'before-fix' && greens === 2) {
       both++;
-      await page.screenshot({ path: 'docs/screenshots/double-admission-before-fix.png' });
+      await screenshotPair(page, 'double-admission-before-fix');
       break;
     }
     if (mode === 'fixed') expect(greens).toBe(1);
   }
   if (mode === 'before-fix') expect(both).toBe(1);
-  if (mode === 'fixed')
-    await page.screenshot({ path: 'docs/screenshots/double-admission-fixed.png' });
+  if (mode === 'fixed') await screenshotPair(page, 'double-admission-fixed');
   console.log(`race ${mode}: tries=${tries}, double-green=${both}`);
 });

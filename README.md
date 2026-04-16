@@ -28,15 +28,16 @@ Use Node 26.12.1 and pnpm 10.20.0. Run `pnpm install --frozen-lockfile`, then `p
 
 ## Screenshots
 
-Install headless Chromium with `pnpm exec playwright install chromium`, then capture light and dark pairs for Gate 3 stopping after an unknown barcode and offline admission at two gates. In the offline scene, Gate 2 admits a ticket with its cable unplugged and network LED off. Online Gate 1 then admits the same ticket through the hub, which has not heard of Gate 2's local admission. The event log labels each decision from the network LED reported by the gate.
+Install headless Chromium with `pnpm exec playwright install chromium`, then capture light and dark pairs for Gate 3 stopping after an unknown barcode, two gates admitting one ticket before the race fix, exactly one gate admitting it after the fix, and offline admission at two gates. In the offline scene, Gate 2 admits a ticket with its cable unplugged and network LED off. Online Gate 1 then admits the same ticket through the hub, which has not heard of Gate 2's local admission. The event log labels each decision from the network LED reported by the gate.
 
 ```sh
 GATEPOST_DIR=../gatepost \
 GATE3_WORKING_REF="$gate3_fix" GATE3_CRASH_REF="$gate3_crash" \
+DOUBLE_ADMISSION_BEFORE_REF="$race_before" DOUBLE_ADMISSION_FIXED_REF="$race_after" \
 OFFLINE_ADMISSION_REF=69c5ea6 \
 scripts/screenshots.sh
 ```
 
-Choose each ref from your Gatepost checkout before running: `gate3_fix` is the revision after the Gate 3 crash fix; `gate3_crash` is a revision that still exhibits the crash. `OFFLINE_ADMISSION_REF` needs the hub client and network LED; `69c5ea6` has both. Use `git -C ../gatepost log --oneline --all` to find them, then set the three ref variables. The script builds detached temporary worktrees, checks the historical behavior, writes 1440 × 900 screenshots at 2× device scale under `docs/screenshots/`, and runs Compose `down -v` for every entrance. See [screenshot notes](docs/screenshots/README.md).
+Choose each ref from your Gatepost checkout before running: `gate3_fix` is the revision after the Gate 3 crash fix; `gate3_crash` is a revision that still exhibits the crash; `race_after` is the revision with the hub race fix; `race_before` is a revision that still exhibits double admission. `OFFLINE_ADMISSION_REF` needs the hub client and network LED; `69c5ea6` has both. Use `git -C ../gatepost log --oneline --all` to find them, then set those five shell variables. The script builds detached temporary worktrees, checks the historical behavior, writes 1440 × 900 screenshots at 2× device scale under `docs/screenshots/`, and runs Compose `down -v` for every entrance. See [screenshot notes](docs/screenshots/README.md).
 
 The bridge has the Docker Engine socket mounted. Anyone who can use that socket can manage every container on the host. This local development service publishes its page only on 127.0.0.1 and checks the configured Compose project and service allow-list before power or network actions. The network control disconnects and reconnects only the venue network, saving its address, MAC and aliases; the private device network stays connected. The simulator models hardware commands, not radio, power-supply behavior, or scanner optics.
