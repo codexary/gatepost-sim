@@ -6,7 +6,7 @@ case ${1:-} in
     [[ ! -e .venue-state ]] || { echo 'Stop the active venue first' >&2; exit 1; }
     cleanup() { if [[ -e .venue-state ]]; then scripts/venue.sh down; fi; }
     trap cleanup EXIT
-    scripts/venue.sh up --gatepost "${GATEPOST_DIR:-../gatepost}" --ref "${GATEPOST_REF:-69b11cd}" --mode devices
+    scripts/venue.sh up --gatepost "${GATEPOST_DIR:-../gatepost}" --ref "${GATEPOST_REF:-main}" --mode devices
     node scripts/real-controls.mjs
     cleanup
     remaining=$(docker ps -a --filter label=com.docker.compose.project=gatepost-sim-devices --format '{{.Names}}')

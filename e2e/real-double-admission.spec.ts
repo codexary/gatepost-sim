@@ -62,5 +62,5 @@ test(`hub ${mode} simultaneous admission`, async ({ page }) => {
   }
   if (mode === 'before-fix') expect(both).toBe(1);
   if (mode === 'fixed') await screenshotPair(page, 'double-admission-fixed');
-  console.log(`race ${mode}: tries=${tries}, double-green=${both}`);
+  console.log(`double admission ${mode}: tries=${tries}, double-green=${both}`);
 });
