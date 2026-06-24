@@ -19,7 +19,7 @@ The script builds `gated` in a detached temporary worktree, starts the standalon
 The venue lab integration uses the lab's base Compose file:
 
 ```sh
-scripts/venue.sh up --gatepost ../gatepost --mode lab
+scripts/venue.sh up --gatepost ../gatepost --ref main --mode lab
 scripts/venue.sh down
 ```
 

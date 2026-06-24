@@ -19,7 +19,7 @@ scripts/venue.sh down
 场馆实验室模式使用原项目的 Compose 基础文件：
 
 ```sh
-scripts/venue.sh up --gatepost ../gatepost --mode lab
+scripts/venue.sh up --gatepost ../gatepost --ref main --mode lab
 scripts/venue.sh down
 ```
 
