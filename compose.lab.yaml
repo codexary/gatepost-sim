@@ -1,0 +1,37 @@
+services:
+  bridge:
+    build: ${SIM_DIR:-.}
+    image: gatepost-sim:local
+    group_add: ['${DOCKER_GID:-0}']
+    ports: ['127.0.0.1:${SIM_PORT:-28080}:8080']
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${SIM_DIR:-.}/data/tickets.txt:/data/tickets.txt:ro
+    environment:
+      COMPOSE_PROJECT_NAME: gatepost-venue
+      GATE_SERVICES: gate1,gate2
+      VENUE_NETWORK: gatepost-venue_gates
+      TICKET_FILE: /data/tickets.txt
+    networks: [devices]
+  gate1:
+    image: ${LAB_GATE_IMAGE:-gatepost-build:local}
+    environment:
+      {
+        GATEPOST_SCANNER: 'sim:bridge:7600',
+        GATEPOST_OUTPUTS: 'sim:bridge:7600',
+        GATEPOST_GATE_ID: gate1,
+      }
+    networks:
+      devices: {}
+  gate2:
+    image: ${LAB_GATE_IMAGE:-gatepost-build:local}
+    environment:
+      {
+        GATEPOST_SCANNER: 'sim:bridge:7600',
+        GATEPOST_OUTPUTS: 'sim:bridge:7600',
+        GATEPOST_GATE_ID: gate2,
+      }
+    networks:
+      devices: {}
+networks:
+  devices: {}
