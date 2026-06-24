@@ -16,6 +16,15 @@ scripts/venue.sh down
 
 The script builds `gated` in a detached temporary worktree, starts the standalone entrance at http://127.0.0.1:28080, and removes the worktree with `down`. For a revision with the hub, use `--ref main`. For the Gate 3 crash scenario, build the revision before the fix in a separate detached worktree and pass `--gate3-crash DIR`; `down` includes `compose.gate3-crash.yaml` in cleanup. `GATEPOST_REF=main scripts/e2e-gatepost.sh controls` starts a standalone entrance, checks real Docker network and power actions through the bridge WebSocket, and cleans up. Its other modes run the historical Playwright checks against an active entrance. The ticket file contains only synthetic barcodes.
 
+The venue lab integration uses the lab's base Compose file:
+
+```sh
+scripts/venue.sh up --gatepost ../gatepost --mode lab
+scripts/venue.sh down
+```
+
+The lab requires a Gatepost revision with `lab/compose.yaml` and simulator backends. The lab overlay's standalone config supplies a default gate image for validation. Set `LAB_GATE_IMAGE` to the lab gate image when combining it with a lab whose gate image differs.
+
 `SIM_PORT` changes the local page port. The bridge listens for the page on port 8080 inside its container, publishes only to host loopback, and accepts device TCP on the private `devices` network. `AUTO_PASS_MS` enables automatic passage after a relay opens. At startup the bridge reads the mounted Docker socket's group inside the container, then runs as `node` with that supplementary group. The health endpoint and page report socket access.
 
 ## Browser messages

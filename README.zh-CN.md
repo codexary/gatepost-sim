@@ -16,6 +16,15 @@ scripts/venue.sh down
 
 脚本在独立的临时 worktree 中构建 `gated`，在 http://127.0.0.1:28080 启动入口；`down` 清理 Compose 项目和 worktree。带 hub 的版本使用 `--ref main`。要运行重现 Gate 3 崩溃的场景，在另一个独立 worktree 中构建崩溃修复前的提交，并以 `--gate3-crash DIR` 传入；`down` 会同时纳入 `compose.gate3-crash.yaml`。`GATEPOST_REF=main scripts/e2e-gatepost.sh controls` 会启动独立入口，通过 bridge WebSocket 检查实际 Docker 网络与电源操作，然后清理；其他模式对运行中的入口执行历史 Playwright 检查。票据文件只含合成条码。
 
+场馆实验室模式使用原项目的 Compose 基础文件：
+
+```sh
+scripts/venue.sh up --gatepost ../gatepost --mode lab
+scripts/venue.sh down
+```
+
+实验室需要同时包含 `lab/compose.yaml` 和模拟设备后端的 Gatepost 版本。实验室覆盖文件提供了可独立检查配置的默认闸机镜像；若实验室使用其他闸机镜像，请设置 `LAB_GATE_IMAGE`。
+
 `SIM_PORT` 控制本地页面端口；容器内页面端口为 8080，仅发布到主机回环地址；设备 TCP 只在私有 `devices` 网络监听。`AUTO_PASS_MS` 可配置转闸打开后的自动通行。bridge 启动时读取容器内 Docker socket 的组 ID，再以带该附加组的 `node` 用户运行。健康检查和页面都会显示 socket 的访问状态。
 
 ## 浏览器消息
