@@ -12,6 +12,8 @@ FROM node:26.13.1-bookworm-slim@sha256:0042e17d232a87a2cd485be1da7900fca4d10a4ad
 LABEL org.opencontainers.image.title="Gatepost entrance simulator" org.opencontainers.image.licenses="MIT"
 ENV NODE_ENV=production PORT=8080 DEVICE_PORT=7600 WEB_ROOT=/app/web/dist
 WORKDIR /app
+# The bridge runs with node only; npm and npx are not needed at runtime.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 COPY --from=build /app/bridge/dist /app/bridge/dist
 COPY --from=build /app/web/dist /app/web/dist
 COPY --from=build /app/node_modules /app/node_modules
