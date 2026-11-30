@@ -33,7 +33,7 @@ WebSocket 路径是 `/ws`。bridge 发送 `snapshot`（含 `gates`、`events`、
 
 ## 开发与限制
 
-使用 Node 26.12.1 与 pnpm 10.20.0。运行 `pnpm install --frozen-lockfile`，再运行 `pnpm lint`、`pnpm typecheck`、`pnpm test`、`pnpm build`。`pnpm test:e2e` 在 bridge 与假闸机运行时检查页面。CI 还构建镜像、生成 SBOM 并扫描漏洞。
+使用 Node 26.13.1 与 pnpm 10.20.0。运行 `pnpm install --frozen-lockfile`，再运行 `pnpm lint`、`pnpm typecheck`、`pnpm test`、`pnpm build`。`pnpm test:e2e` 在 bridge 与假闸机运行时检查页面。CI 还构建镜像、生成 SBOM 并扫描漏洞。
 
 ## 截图
 
