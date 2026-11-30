@@ -14,6 +14,8 @@ ENV NODE_ENV=production PORT=8080 DEVICE_PORT=7600 WEB_ROOT=/app/web/dist
 WORKDIR /app
 # The bridge runs with node only; npm and npx are not needed at runtime.
 RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
+# Pick up Debian security updates released after the base image was built.
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 COPY --from=build /app/bridge/dist /app/bridge/dist
 COPY --from=build /app/web/dist /app/web/dist
 COPY --from=build /app/node_modules /app/node_modules

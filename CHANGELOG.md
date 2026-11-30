@@ -7,6 +7,7 @@ English | [简体中文](CHANGELOG.zh-CN.md)
 - Update Node to 26.13.1 and the container base image to the node:26.13.1-bookworm-slim build of 2026-11-24.
 - Update ws to 8.21.0 for CVE-2026-48779.
 - Remove npm and npx from the runtime image; they are only used to build it.
+- Apply Debian security updates when building the runtime image.
 
 ## 1.0.0 — 2026-11-02
 
